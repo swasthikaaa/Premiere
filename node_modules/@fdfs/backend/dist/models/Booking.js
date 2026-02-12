@@ -43,4 +43,5 @@ const BookingSchema = new mongoose_1.Schema({
     stripePaymentId: { type: String },
     bookingRef: { type: String, unique: true },
 }, { timestamps: true });
-exports.default = mongoose_1.default.model('Booking', BookingSchema);
+// Prevent model overwrite in development
+exports.default = mongoose_1.default.models.Booking || mongoose_1.default.model('Booking', BookingSchema);

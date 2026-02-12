@@ -57,4 +57,5 @@ const ShowSchema = new mongoose_1.Schema({
 // Index for query performance
 ShowSchema.index({ movieId: 1, startTime: 1 });
 ShowSchema.index({ "seats.status": 1 });
-exports.default = mongoose_1.default.model('Show', ShowSchema);
+// Prevent model overwrite in development
+exports.default = mongoose_1.default.models.Show || mongoose_1.default.model('Show', ShowSchema);

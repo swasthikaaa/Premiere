@@ -41,5 +41,8 @@ const MovieSchema = new mongoose_1.Schema({
     releaseDate: { type: Date, required: true },
     runtime: { type: Number },
     genre: [{ type: String }],
+    fdfsStatus: { type: String, default: 'upcoming' },
+    fanClubOnly: { type: Boolean, default: false },
 }, { timestamps: true });
-exports.default = mongoose_1.default.model('Movie', MovieSchema);
+// Prevent model overwrite in development
+exports.default = mongoose_1.default.models.Movie || mongoose_1.default.model('Movie', MovieSchema);

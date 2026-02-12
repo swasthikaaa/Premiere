@@ -40,5 +40,8 @@ const UserSchema = new mongoose_1.Schema({
     role: { type: String, enum: ['admin', 'fan_club_leader', 'public'], default: 'public' },
     fanClubName: { type: String }, // Only for fan_club_leader
     name: { type: String, required: true },
+    resetOtp: { type: String },
+    resetOtpExpiry: { type: Date },
 }, { timestamps: true });
-exports.default = mongoose_1.default.model('User', UserSchema);
+// Prevent model overwrite in development
+exports.default = mongoose_1.default.models.User || mongoose_1.default.model('User', UserSchema);
