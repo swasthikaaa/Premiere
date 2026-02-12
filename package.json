@@ -1,0 +1,17 @@
+{
+    "name": "fdfs-premiere-platform",
+    "private": true,
+    "workspaces": [
+        "frontend",
+        "backend"
+    ],
+    "scripts": {
+        "dev": "npm run dev --workspace=frontend",
+        "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
+        "start": "npm start --workspace=frontend",
+        "deploy": "vercel"
+    },
+    "devDependencies": {
+        "vercel": "^50.15.1"
+    }
+}
